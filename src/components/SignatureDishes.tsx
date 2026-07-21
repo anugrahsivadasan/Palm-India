@@ -5,7 +5,7 @@ import img1 from "../assets/img1.jpeg"
 import logo from "../assets/logoblk.png"
 
 interface SignatureDishesProps {
-  setActivePage: (page: 'home' | 'menu') => void;
+  setActivePage: (page: 'home' | 'menu' | 'combo') => void;
 }
 
 /* ─── Shared animation variants ─── */

@@ -4,7 +4,7 @@ import logoblk from "../assets/logoblk.png";
 import { CONTACT_LINKS } from "../data/dummyData";
 
 interface FooterProps {
-  setActivePage: (page: "home" | "menu") => void;
+  setActivePage: (page: "home" | "menu" | "combo") => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {

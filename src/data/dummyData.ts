@@ -58,6 +58,22 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+export interface ComboMenuSection {
+  id: number;
+  title: string;
+  description: string;
+  badge: string;
+  featuredImage: string;
+  items: Array<{
+    id: number;
+    title: string;
+    description: string;
+    price: string;
+    tags: string[];
+    includes: string[];
+  }>;
+}
+
 // WhatsApp and Instagram links (Template redirects)
 export const CONTACT_LINKS = {
   whatsapp:
@@ -229,6 +245,87 @@ export const corporateCatering = {
   ],
   ctaText: "Request Corporate Proposal",
 };
+
+export const comboMenuData: ComboMenuSection[] = [
+  {
+    id: 1,
+    title: "Family Feast Combo",
+    description: "A generous spread for shared dinners and celebrations.",
+    badge: "Most Popular",
+    featuredImage:
+      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+    items: [
+      {
+        id: 101,
+        title: "Chicken Biriyani Tray",
+        description: "Aromatic rice layered with spiced chicken, caramelized onions and herbs.",
+        price: "$42",
+        tags: ["Signature", "Family Size"],
+        includes: ["Chicken biryani", "Raita", "Cucumber salad", "Pickles"],
+      },
+      {
+        id: 102,
+        title: "Kerala Beef Fry Platter",
+        description: "Slow-fried beef with pepper, curry leaf and roasted coconut finish.",
+        price: "$36",
+        tags: ["Spicy", "Chef Favorite"],
+        includes: ["Beef fry", "Parotta", "Mint chutney", "Onion relish"],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Weekend Gathering Combo",
+    description: "A lighter, party-friendly selection with easy sharing dishes.",
+    badge: "Party Ready",
+    featuredImage:
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80",
+    items: [
+      {
+        id: 201,
+        title: "Snack Board Deluxe",
+        description: "Parippu vada, chicken cutlets and crispy fritters with house chutneys.",
+        price: "$28",
+        tags: ["Snackable", "Crowd Pleaser"],
+        includes: ["4 snack varieties", "Mint chutney", "Tamarind dip"],
+      },
+      {
+        id: 202,
+        title: "Appam & Stew Set",
+        description: "Fluffy appams served with creamy chicken stew and fresh herbs.",
+        price: "$32",
+        tags: ["Comforting", "Traditional"],
+        includes: ["Appam", "Chicken stew", "Pickled onions", "Coconut relish"],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Premium Event Combo",
+    description: "An elevated banquet experience for weddings and executive dining.",
+    badge: "Luxury",
+    featuredImage:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+    items: [
+      {
+        id: 301,
+        title: "Grand Sadya Plate",
+        description: "A traditional banana leaf spread with curries, rice and festive sides.",
+        price: "$48",
+        tags: ["Festive", "Banana Leaf"],
+        includes: ["Sadya staples", "Avial", "Sambar", "Payasam"],
+      },
+      {
+        id: 302,
+        title: "Luxury Seafood Duo",
+        description: "Karimeen pollichathu and prawn roast with a refined coastal finish.",
+        price: "$54",
+        tags: ["Seafood", "Premium"],
+        includes: ["Karimeen pollichathu", "Prawn roast", "Rice pilaf", "Coconut chutney"],
+      },
+    ],
+  },
+];
 
 export const whyChooseUs: WhyChooseUsItem[] = [
   {

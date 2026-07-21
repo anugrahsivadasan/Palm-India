@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
+import { ComboMenu } from "./pages/ComboMenu";
 import { Menu } from "./pages/MenuNew";
 
-type MenuView = "regular" | "snacks" | "catering" | "premium";
+type MenuView = "regular" | "snacks" | "catering" | "premium" | "combo";
 
 type MenuSection = string | undefined;
 
 function App() {
-  const [activePage, setActivePage] = useState<"home" | "menu">("home");
+  const [activePage, setActivePage] = useState<"home" | "menu" | "combo">("home");
   const [menuView, setMenuView] = useState<MenuView>("regular");
   const [menuSection, setMenuSection] = useState<MenuSection>(undefined);
 
@@ -22,7 +23,11 @@ function App() {
         if (hash === "menu-snacks") setMenuView("snacks");
         else if (hash === "menu-catering") setMenuView("catering");
         else if (hash === "menu-premium") setMenuView("premium");
+        else if (hash === "menu-combo") setMenuView("combo");
         else setMenuView("regular");
+      } else if (hash === "combo-menu") {
+        setActivePage("combo");
+        setMenuView("combo");
       } else {
         setActivePage("home");
       }
@@ -34,7 +39,7 @@ function App() {
   }, []);
 
   const changePage = (
-    page: "home" | "menu",
+    page: "home" | "menu" | "combo",
     view: MenuView = "regular",
     section?: MenuSection,
   ) => {
@@ -45,7 +50,13 @@ function App() {
       window.location.hash =
         view === "regular"
           ? `menu${section ? `-${section}` : ""}`
-          : `menu-${view}`;
+          : view === "combo"
+            ? "menu-combo"
+            : `menu-${view}`;
+    } else if (page === "combo") {
+      setMenuView("combo");
+      setMenuSection(undefined);
+      window.location.hash = "combo-menu";
     } else {
       setMenuSection(undefined);
       window.location.hash = "";
@@ -64,7 +75,9 @@ function App() {
       {/* Main Page Content */}
       <main className="flex-grow">
         {activePage === "home" ? (
-          <Home setActivePage={changePage} activeMenuView={menuView} />
+          <Home setActivePage={changePage} />
+        ) : activePage === "combo" ? (
+          <ComboMenu />
         ) : (
           <Menu activeView={menuView} selectedSection={menuSection} />
         )}

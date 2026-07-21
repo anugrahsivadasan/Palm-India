@@ -12,7 +12,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 interface HeroSliderProps {
-  setActivePage: (page: "home" | "menu") => void;
+  setActivePage: (page: "home" | "menu" | "combo") => void;
 }
 
 export const HeroSlider: React.FC<HeroSliderProps> = ({ setActivePage }) => {

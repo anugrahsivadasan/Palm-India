@@ -4,7 +4,7 @@ import { FaCheckCircle, FaWhatsapp } from 'react-icons/fa';
 import { cateringServices, CONTACT_LINKS } from '../data/dummyData';
 
 interface CateringServicesProps {
-  setActivePage: (page: 'home' | 'menu') => void;
+  setActivePage: (page: 'home' | 'menu' | 'combo') => void;
 }
 
 export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePage }) => {

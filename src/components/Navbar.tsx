@@ -6,12 +6,12 @@ import logo from "../assets/logo.png";
 import logoblk from "../assets/logoblk.png";
 import { CONTACT_LINKS } from "../data/dummyData";
 
-type MenuView = "regular" | "snacks" | "catering" | "premium";
+type MenuView = "regular" | "snacks" | "catering" | "premium" | "combo";
 
 interface NavbarProps {
-  activePage: "home" | "menu";
+  activePage: "home" | "menu" | "combo";
   activeMenuView: MenuView;
-  setActivePage: (page: "home" | "menu", view?: MenuView) => void;
+  setActivePage: (page: "home" | "menu" | "combo", view?: MenuView) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const handleNavClick = (
-    page: "home" | "menu",
+    page: "home" | "menu" | "combo",
     view: MenuView = "regular",
   ) => {
     setActivePage(page, view);
@@ -48,17 +48,19 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: "Home", value: "home" as const },
     { name: "Snacks", value: "menu-snacks" as const },
     { name: "Regular Menu", value: "menu-regular" as const },
+    { name: "Combo Menu", value: "combo" as const },
     { name: "Catering", value: "menu-catering" as const },
     { name: "Premium Catering", value: "menu-premium" as const },
     { name: "Contact", value: "contact" as const },
   ];
 
+  const isHomePage = activePage === "home";
+  const logoSrc = isHomePage ? (isScrolled ? logoblk : logo) : logoblk;
+
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "shadow-md  py-3 shadow-md bg-white/90"
-          : "bg-transparent py-5"
+        isScrolled ? "shadow-md py-3 bg-white/90" : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Custom SVG Palm Leaf Logo using Brand Colors */}
             <div className="flex items-center gap-3">
               <img
-                src={isScrolled ? logoblk : logo}
+                src={logoSrc}
                 alt="Palm India"
                 className="h-16 w-auto object-contain transition-all duration-300"
               />
@@ -81,12 +83,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => {
-              const [page, view] = link.value.split("-") as [
-                "home" | "menu",
-                MenuView?,
-              ];
+              const [page, view] =
+                link.value === "combo"
+                  ? (["combo", undefined] as [
+                      "home" | "menu" | "combo",
+                      MenuView?,
+                    ])
+                  : (link.value.split("-") as [
+                      "home" | "menu" | "combo",
+                      MenuView?,
+                    ]);
               const isActive =
                 (page === "home" && activePage === "home") ||
+                (page === "combo" && activePage === "combo") ||
                 (page === "menu" &&
                   activePage === "menu" &&
                   (view || "regular") === activeMenuView);
@@ -97,6 +106,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => {
                     if (link.value === "contact") {
                       window.location.href = "#footer";
+                      return;
+                    }
+                    if (link.value === "combo") {
+                      setActivePage("combo");
+                      setIsOpen(false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                      window.location.hash = "combo-menu";
                       return;
                     }
                     handleNavClick(page, (view || "regular") as MenuView);
@@ -207,6 +223,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       if (link.value === "contact") {
                         window.location.href = "#footer";
                         setIsOpen(false);
+                        return;
+                      }
+                      if (link.value === "combo") {
+                        setActivePage("combo");
+                        setIsOpen(false);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        window.location.hash = "combo-menu";
                         return;
                       }
                       const [page, view] = link.value.split("-") as [

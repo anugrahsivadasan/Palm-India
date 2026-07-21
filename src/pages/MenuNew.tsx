@@ -2,8 +2,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useMemo, useState } from "react";
 import type { MenuItem } from "../data/dummyData";
 import { CONTACT_LINKS } from "../data/dummyData";
+import ep from "../assets/ep.webp";
+import cp from "../assets/cp.webp";
+import appam from "../assets/appam.webp";
+import unniappam from "../assets/unniappam.webp";
 
-type MenuView = "regular" | "snacks" | "catering" | "premium";
+type MenuView = "regular" | "snacks" | "catering" | "premium" | "combo";
 
 type MenuPageProps = {
   activeView: MenuView;
@@ -450,52 +454,46 @@ const regularSections = [
 ];
 
 const snacksItems: MenuItem[] = [
-  {
-    id: 201,
-    title: "Beef Unnakaya",
-    description: "Sweet plantain pastry filled with spiced beef and coconut.",
-    price: "$10",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1X0gDHh9DnnmUotzF3E9gXAOji61mbCtBwA&s",
-    tags: ["Snack"],
-  },
-  {
-    id: 202,
-    title: "Uzhunnu Vada",
-    description: "Crispy lentil doughnuts served with hot chutney.",
-    price: "$8",
-    image:
-      "https://static.vecteezy.com/system/resources/previews/071/434/640/non_2x/realistic-indian-medu-vada-served-with-sambar-and-chutney-traditional-south-indian-breakfast-photo.jpg",
-    tags: ["Classic"],
-  },
-  {
-    id: 203,
-    title: "Pazham Pori",
-    description: "Golden banana fritters with a lightly sweet crust.",
-    price: "$7",
-    image:
-      "https://t4.ftcdn.net/jpg/03/58/52/69/360_F_358526911_C9N0C5zcKjnImXmWHm9ZmulkFnVvVvuY.jpg",
-    tags: ["Sweet"],
-  },
-  {
-    id: 204,
-    title: "Chicken Cutlet",
-    description: "Tender spiced chicken wrapped in breadcrumb crust.",
-    price: "$11",
-    image:
-      "https://img.magnific.com/free-photo/juicy-delicious-meat-cutlets-dark-table-russian-cuisine_2829-7278.jpg",
-    tags: ["Savory"],
-  },
-  {
-    id: 205,
-    title: "Beef Cutlet",
-    description:
-      "Crispy beef patties infused with ginger, garlic, and curry leaves.",
-    price: "$12",
-    image:
-      "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80",
-    tags: ["Hearty"],
-  },
+ {
+  id: 201,
+  title: "Egg Puffs",
+  description: "Crispy, flaky puff pastry filled with a perfectly seasoned boiled egg and savory onion masala.",
+  price: "$8",
+  image: ep,
+  tags: ["Snack"],
+},
+{
+  id: 202,
+  title: "Chicken Puffs",
+  description: "Golden puff pastry stuffed with tender spiced chicken cooked with aromatic Indian herbs.",
+  price: "$10",
+  image: cp,
+  tags: ["Classic"],
+},
+{
+  id: 203,
+  title: "Pazham Pori",
+  description: "Traditional Kerala-style ripe banana fritters coated in a light, crispy golden batter.",
+  price: "$7",
+  image: "https://t4.ftcdn.net/jpg/03/58/52/69/360_F_358526911_C9N0C5zcKjnImXmWHm9ZmulkFnVvVvuY.jpg",
+  tags: ["Sweet"],
+},
+{
+  id: 204,
+  title: "Appam",
+  description: "Soft, lacy rice pancakes with a fluffy center, traditionally served with flavorful curries and stews.",
+  price: "$11",
+  image: appam,
+  tags: ["Savory"],
+},
+{
+  id: 205,
+  title: "Unniappam",
+  description: "Authentic Kerala sweet rice fritters made with jaggery, ripe banana, and a hint of cardamom.",
+  price: "$12",
+  image: unniappam,
+  tags: ["Hearty"],
+},
   {
     id: 206,
     title: "Chicken 65",

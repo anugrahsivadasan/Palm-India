@@ -1,16 +1,14 @@
 import React from "react";
-import { CorporateCatering } from "../components/CorporateCatering";
 import { FinalCTA } from "../components/FinalCTA";
 import { HeroSlider } from "../components/HeroSlider";
 import { Reviews } from "../components/Reviews";
 import { SignatureDishes } from "../components/SignatureDishes";
-import { WhyChooseUs } from "../components/WhyChooseUs";
 
-type MenuView = "regular" | "snacks" | "catering" | "premium";
+type MenuView = "regular" | "snacks" | "catering" | "premium" | "combo";
 
 interface HomeProps {
   setActivePage: (
-    page: "home" | "menu",
+    page: "home" | "menu" | "combo",
     view?: MenuView,
     section?: string,
   ) => void;
@@ -241,13 +239,7 @@ const menuCategories = [
 // };
 export const Home: React.FC<HomeProps> = ({
   setActivePage,
-}) =>{
-const sectionContent = {
-  title: "Explore Our Menu",
-  subtitle:
-    "Designed for easy browsing with large food images and clear category names.",
-  categories: menuCategories,
-};
+}) => {
   return (
     <div>
       {/* HERO STICKY */}
