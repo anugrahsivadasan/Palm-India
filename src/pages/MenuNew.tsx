@@ -1,11 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useMemo, useState } from "react";
+import ada from "../assets/ada2.webp";
+import appam from "../assets/appam.webp";
+import cp from "../assets/cp.webp";
+import cutlet from "../assets/cutlet.webp";
+import elaada from "../assets/elaada.webp";
+import ep from "../assets/ep.webp";
+import kallappam from "../assets/kallappam.webp";
+import unda from "../assets/unda.webp";
+import unniappam from "../assets/unniappam.webp";
 import type { MenuItem } from "../data/dummyData";
 import { CONTACT_LINKS } from "../data/dummyData";
-import ep from "../assets/ep.webp";
-import cp from "../assets/cp.webp";
-import appam from "../assets/appam.webp";
-import unniappam from "../assets/unniappam.webp";
 
 type MenuView = "regular" | "snacks" | "catering" | "premium" | "combo";
 
@@ -454,73 +459,95 @@ const regularSections = [
 ];
 
 const snacksItems: MenuItem[] = [
- {
-  id: 201,
-  title: "Egg Puffs",
-  description: "Crispy, flaky puff pastry filled with a perfectly seasoned boiled egg and savory onion masala.",
-  price: "$8",
-  image: ep,
-  tags: ["Snack"],
-},
-{
-  id: 202,
-  title: "Chicken Puffs",
-  description: "Golden puff pastry stuffed with tender spiced chicken cooked with aromatic Indian herbs.",
-  price: "$10",
-  image: cp,
-  tags: ["Classic"],
-},
-{
-  id: 203,
-  title: "Pazham Pori",
-  description: "Traditional Kerala-style ripe banana fritters coated in a light, crispy golden batter.",
-  price: "$7",
-  image: "https://t4.ftcdn.net/jpg/03/58/52/69/360_F_358526911_C9N0C5zcKjnImXmWHm9ZmulkFnVvVvuY.jpg",
-  tags: ["Sweet"],
-},
-{
-  id: 204,
-  title: "Appam",
-  description: "Soft, lacy rice pancakes with a fluffy center, traditionally served with flavorful curries and stews.",
-  price: "$11",
-  image: appam,
-  tags: ["Savory"],
-},
-{
-  id: 205,
-  title: "Unniappam",
-  description: "Authentic Kerala sweet rice fritters made with jaggery, ripe banana, and a hint of cardamom.",
-  price: "$12",
-  image: unniappam,
-  tags: ["Hearty"],
-},
+  {
+    id: 201,
+    title: "Egg Puffs",
+    description:
+      "Crispy, flaky puff pastry filled with a perfectly seasoned boiled egg and savory onion masala.",
+    price: "$8",
+    image: ep,
+    tags: ["Snack"],
+  },
+  {
+    id: 202,
+    title: "Chicken Puffs",
+    description:
+      "Golden puff pastry stuffed with tender spiced chicken cooked with aromatic Indian herbs.",
+    price: "$10",
+    image: cp,
+    tags: ["Classic"],
+  },
+  {
+    id: 203,
+    title: "Pazham Pori",
+    description:
+      "Traditional Kerala-style ripe banana fritters coated in a light, crispy golden batter.",
+    price: "$7",
+    image:
+      "https://t4.ftcdn.net/jpg/03/58/52/69/360_F_358526911_C9N0C5zcKjnImXmWHm9ZmulkFnVvVvuY.jpg",
+    tags: ["Sweet"],
+  },
+  {
+    id: 204,
+    title: "Appam",
+    description:
+      "Soft, lacy rice pancakes with a fluffy center, traditionally served with flavorful curries and stews.",
+    price: "$11",
+    image: appam,
+    tags: ["Savory"],
+  },
+  {
+    id: 205,
+    title: "Unniappam",
+    description:
+      "Authentic Kerala sweet rice fritters made with jaggery, ripe banana, and a hint of cardamom.",
+    price: "$12",
+    image: unniappam,
+    tags: ["Hearty"],
+  },
   {
     id: 206,
-    title: "Chicken 65",
+    title: "Ada",
     description: "Bold fried chicken with curry leaf and chili spice.",
     price: "$13",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCAOJvp8kR3IgF-u6PPpUzltxzvS4T-i0uBg&s",
+    image: ada,
     tags: ["Spicy"],
   },
   {
     id: 207,
-    title: "Chilli Chicken",
-    description: "Crispy chicken tossed in tangy Indo-Chinese chili sauce.",
-    price: "$14",
-    image:
-      "https://images.slurrp.com/prod/recipe_images/bawarchi/easy-chilli-chicken_T7NBKXAFCHLVM8R2IUUM.webp",
-    tags: ["Popular"],
+    title: "Ela Ada",
+    description:
+      "Steamed rice flour dumplings filled with sweet coconut and jaggery.",
+    price: "$9",
+    image: elaada,
+    tags: ["Sweet"],
   },
   {
     id: 208,
-    title: "Beef Fry",
+    title: "Kerala Cutlets",
+
     description:
-      "Dry-fried beef spiced with turmeric, black pepper, and curry leaf.",
-    price: "$15",
-    image:
-      "https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=80",
-    tags: ["Bold"],
+      "Crispy fried cutlets made with spiced fish and mashed potatoes.",
+    price: "$14",
+    image: cutlet,
+    tags: ["Seafood"],
+  },
+  {
+    id: 209,
+    title: "Kallappam",
+    description:
+      "Soft, spongy rice pancakes with a slightly sweet flavor, perfect for breakfast or snacks.",
+    price: "$10",
+    image: kallappam,
+    tags: ["Savory"],
+  },
+  {
+    id: 210,
+    title: "Unda",
+    description: "Traditional Kerala-styleserved with a spicy masala.",
+    price: "$8",
+    image: unda,
+    tags: ["Protein"],
   },
 ];
 
@@ -684,8 +711,7 @@ export const Menu: React.FC<MenuPageProps> = ({
           title: "Snacks",
           subtitle:
             "Crispy, savory bites and sweet treats perfect for any moment.",
-          image:
-            "https://images.indianexpress.com/2023/11/diwali-snacks.jpg",
+          image: "https://images.indianexpress.com/2023/11/diwali-snacks.jpg",
         };
       case "catering":
         return {
@@ -741,27 +767,27 @@ export const Menu: React.FC<MenuPageProps> = ({
       <div className="relative z-10 mx-auto w-[95%] max-w-[1400px]">
         {/* Category Navigation - Horizontal (Only for Regular Menu) */}
         {activeView === "regular" && (
-         <div className="mb-12">
-  <div className="flex flex-wrap justify-center gap-3 md:gap-5">
-    {sectionData.map((section) => {
-      const selected = activeCategory === section.id;
+          <div className="mb-12">
+            <div className="flex flex-wrap justify-center gap-3 md:gap-5">
+              {sectionData.map((section) => {
+                const selected = activeCategory === section.id;
 
-      return (
-        <button
-          key={section.id}
-          onClick={() => scrollToSection(section.id)}
-          className={`px-5 md:px-8 py-3 rounded-md text-sm md:text-base font-medium shadow-md transition-all duration-300 ${
-            selected
-              ? "bg-[#E86B00] text-white"
-              : "bg-[#E86B00] text-white hover:bg-[#d85f00]"
-          }`}
-        >
-          {section.title}
-        </button>
-      );
-    })}
-  </div>
-</div>
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => scrollToSection(section.id)}
+                    className={`px-5 md:px-8 py-3 rounded-md text-sm md:text-base font-medium shadow-md transition-all duration-300 ${
+                      selected
+                        ? "bg-[#E86B00] text-white"
+                        : "bg-[#E86B00] text-white hover:bg-[#d85f00]"
+                    }`}
+                  >
+                    {section.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         <div className="space-y-10">
@@ -903,7 +929,7 @@ export const Menu: React.FC<MenuPageProps> = ({
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-64 w-full object-cover transition-transform duration-700 hover:scale-105"
+                        className="h-80 sm:h-96 lg:h-[28rem] w-full object-cover transition-transform duration-700 hover:scale-105"
                       />
                       <div className="p-6">
                         <div className="flex items-center justify-between gap-4">
