@@ -1,37 +1,33 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { FaCheckCircle, FaWhatsapp } from 'react-icons/fa';
-import { corporateCatering, CONTACT_LINKS } from '../data/dummyData';
+import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useRef } from "react";
+import { FaCheckCircle, FaPhoneAlt } from "react-icons/fa";
+import { CONTACT_LINKS, corporateCatering } from "../data/dummyData";
 
 export const CorporateCatering: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   // Track scroll position of the section to create a real parallax effect
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start end", "end start"],
   });
 
   // Map scroll value to background vertical shift
   const yBg = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
-  const handleCtaClick = () => {
-    window.open(CONTACT_LINKS.whatsapp, '_blank', 'noopener,noreferrer');
-  };
-
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative w-full overflow-hidden py-24 sm:py-32 bg-palm-accent text-white"
     >
       {/* Parallax Background Image */}
-      <motion.div 
+      <motion.div
         style={{ y: yBg }}
         className="absolute inset-0 w-full h-[125%] -top-[12%] z-0"
       >
-        <img 
-          src={corporateCatering.image} 
-          alt="Corporate event setup" 
+        <img
+          src={corporateCatering.image}
+          alt="Corporate event setup"
           className="w-full h-full object-cover opacity-25"
         />
         {/* Luxury Gradients */}
@@ -41,7 +37,6 @@ export const CorporateCatering: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
           {/* Content Left */}
           <div>
             <motion.p
@@ -53,7 +48,7 @@ export const CorporateCatering: React.FC = () => {
             >
               Professional Hospitality
             </motion.p>
-            
+
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -66,12 +61,12 @@ export const CorporateCatering: React.FC = () => {
 
             <motion.div
               initial={{ width: 0 }}
-              whileInView={{ width: '80px' }}
+              whileInView={{ width: "80px" }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="h-[2px] bg-palm-green my-5"
             />
-            
+
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -83,22 +78,22 @@ export const CorporateCatering: React.FC = () => {
             </motion.p>
 
             {/* Checklist */}
-            <motion.ul 
+            <motion.ul
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={{
                 hidden: {},
-                visible: { transition: { staggerChildren: 0.1 } }
+                visible: { transition: { staggerChildren: 0.1 } },
               }}
               className="space-y-4 mb-10"
             >
               {corporateCatering.highlights.map((highlight, idx) => (
-                <motion.li 
+                <motion.li
                   key={idx}
                   variants={{
                     hidden: { opacity: 0, x: -15 },
-                    visible: { opacity: 1, x: 0 }
+                    visible: { opacity: 1, x: 0 },
                   }}
                   className="flex items-start text-xs sm:text-sm text-palm-cream/95"
                 >
@@ -115,13 +110,13 @@ export const CorporateCatering: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <button
-                onClick={handleCtaClick}
+              <a
+                href={CONTACT_LINKS.phone}
                 className="inline-flex items-center space-x-3 px-8 py-4 bg-palm-green text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-lg hover:bg-[#4d823e] hover:-translate-y-[1px] active:translate-y-[0px] transition-all duration-200"
               >
-                <FaWhatsapp className="w-5 h-5" />
-                <span>{corporateCatering.ctaText}</span>
-              </button>
+                <FaPhoneAlt className="w-5 h-5" />
+                <span>Call to Enquire</span>
+              </a>
             </motion.div>
           </div>
 
@@ -136,19 +131,22 @@ export const CorporateCatering: React.FC = () => {
             {/* Visual background frame */}
             <div className="absolute inset-4 border border-palm-gold/30 rounded-2xl -rotate-2 scale-102 z-0" />
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-palm-gold/20 z-10 bg-palm-dark aspect-[4/3]">
-              <img 
-                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" 
-                alt="Corporate banquet setup" 
+              <img
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+                alt="Corporate banquet setup"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-palm-orange block mb-1">Elite Services</span>
-                <p className="font-serif text-lg font-semibold">Tri-State Executive Catering Coverage</p>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-palm-orange block mb-1">
+                  Elite Services
+                </span>
+                <p className="font-serif text-lg font-semibold">
+                  Tri-State Executive Catering Coverage
+                </p>
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -6,7 +6,6 @@ import cp from "../assets/cp.webp";
 import cutlet from "../assets/cutlet.webp";
 import elaada from "../assets/elaada.webp";
 import ep from "../assets/ep.webp";
-import kallappam from "../assets/kallappam.webp";
 import unda from "../assets/unda.webp";
 import unniappam from "../assets/unniappam.webp";
 import type { MenuItem } from "../data/dummyData";
@@ -19,7 +18,16 @@ type MenuPageProps = {
   selectedSection?: string;
 };
 
-const regularSections = [
+type MenuSectionData = {
+  id: string;
+  title: string;
+  description: string;
+  items: MenuItem[];
+  featuredImage?: string;
+  showcase?: boolean;
+};
+
+export const regularSections: MenuSectionData[] = [
   {
     id: "welcome-drinks",
     title: "Welcome Drinks",
@@ -351,6 +359,29 @@ const regularSections = [
     ],
   },
   {
+    id: "hot-beverages",
+    title: "Hot Beverages",
+    description: "Freshly prepared tea and coffee served warm.",
+    items: [
+      {
+        id: 134,
+        title: "Tea",
+        description: "A freshly brewed cup of traditional tea.",
+        image:
+          "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80",
+        tags: ["Hot"],
+      },
+      {
+        id: 135,
+        title: "Coffee",
+        description: "A freshly brewed cup of aromatic coffee.",
+        image:
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+        tags: ["Hot"],
+      },
+    ],
+  },
+  {
     id: "chinese",
     title: "Chinese",
     description:
@@ -458,100 +489,188 @@ const regularSections = [
   },
 ];
 
-const snacksItems: MenuItem[] = [
+export const snacksItems: MenuItem[] = [
   {
     id: 201,
-    title: "Egg Puffs",
-    description:
-      "Crispy, flaky puff pastry filled with a perfectly seasoned boiled egg and savory onion masala.",
-    price: "$8",
-    image: ep,
-    tags: ["Snack"],
-  },
-  {
-    id: 202,
-    title: "Chicken Puffs",
-    description:
-      "Golden puff pastry stuffed with tender spiced chicken cooked with aromatic Indian herbs.",
-    price: "$10",
-    image: cp,
-    tags: ["Classic"],
-  },
-  {
-    id: 203,
     title: "Pazham Pori",
-    description:
-      "Traditional Kerala-style ripe banana fritters coated in a light, crispy golden batter.",
-    price: "$7",
+    description: "Ripe banana fritters coated in a crisp golden batter.",
+    price: "$1.00",
     image:
       "https://t4.ftcdn.net/jpg/03/58/52/69/360_F_358526911_C9N0C5zcKjnImXmWHm9ZmulkFnVvVvuY.jpg",
     tags: ["Sweet"],
   },
   {
+    id: 202,
+    title: "Parippu Vada",
+    description: "Crispy lentil fritters seasoned with traditional spices.",
+    price: "$1.25",
+    image:
+      "https://www.shutterstock.com/image-photo/dal-vada-parippu-fritters-made-600nw-2552527889.jpg",
+    tags: ["Classic"],
+  },
+  {
+    id: 203,
+    title: "Uzhunnu Vada",
+    description: "Golden, savory lentil fritters with a soft center.",
+    price: "$1.00",
+    image:
+      "https://images.unsplash.com/photo-1600181951320-dcd6ec8cf03f?auto=format&fit=crop&w=900&q=80",
+    tags: ["Classic"],
+  },
+  {
     id: 204,
-    title: "Appam",
-    description:
-      "Soft, lacy rice pancakes with a fluffy center, traditionally served with flavorful curries and stews.",
-    price: "$11",
-    image: appam,
-    tags: ["Savory"],
+    title: "Kumbilappam",
+    description: "A traditional sweet rice cake steamed in fragrant leaves.",
+    price: "$2.50",
+    image: ada,
+    tags: ["Traditional"],
   },
   {
     id: 205,
-    title: "Unniappam",
-    description:
-      "Authentic Kerala sweet rice fritters made with jaggery, ripe banana, and a hint of cardamom.",
-    price: "$12",
-    image: unniappam,
-    tags: ["Hearty"],
+    title: "Neyyappam",
+    description: "A Kerala-style sweet rice and jaggery fritter.",
+    price: "$1.50",
+    image: unda,
+    tags: ["Sweet"],
   },
   {
     id: 206,
-    title: "Ada",
-    description: "Bold fried chicken with curry leaf and chili spice.",
-    price: "$13",
-    image: ada,
-    tags: ["Spicy"],
+    title: "Bonda",
+    description: "Crisp, golden snack bites with a warmly spiced filling.",
+    price: "$1.50",
+    image:
+      "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=900&q=80",
+    tags: ["Savory"],
   },
   {
     id: 207,
-    title: "Ela Ada",
+    title: "Unnakka",
+    description: "A Kerala-style stuffed, golden-fried snack.",
+    price: "$1.50",
+    image: cutlet,
+    tags: ["Savory"],
+  },
+  {
+    id: 208,
+    title: "Unniyappam",
+    description: "Sweet rice fritters made with jaggery and ripe banana.",
+    price: "$0.75",
+    image: unniappam,
+    tags: ["Sweet"],
+  },
+  {
+    id: 209,
+    title: "Banana Roast",
+    description: "Ripe banana roasted until tender and caramelized.",
+    price: "$2.50",
+    image:
+      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=80",
+    tags: ["Sweet"],
+  },
+  {
+    id: 210,
+    title: "Kozhukatta",
+    description: "Soft rice dumplings traditionally filled with coconut.",
+    price: "$1.50",
+    image: unniappam,
+    tags: ["Traditional"],
+  },
+  {
+    id: 211,
+    title: "Elayada",
     description:
-      "Steamed rice flour dumplings filled with sweet coconut and jaggery.",
-    price: "$9",
+      "Rice parcels with a sweet coconut filling, steamed in leaves.",
+    price: "$2.50",
     image: elaada,
     tags: ["Sweet"],
   },
   {
-    id: 208,
-    title: "Kerala Cutlets",
-
-    description:
-      "Crispy fried cutlets made with spiced fish and mashed potatoes.",
-    price: "$14",
+    id: 212,
+    title: "Sukhiyan",
+    description: "Sweet mung-bean and jaggery filling wrapped and fried.",
+    price: "$1.50",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=900&q=80",
+    tags: ["Sweet"],
+  },
+  {
+    id: 213,
+    title: "Vattayappam",
+    description: "A soft, lightly sweet steamed rice cake.",
+    price: "$3.99",
+    image: appam,
+    tags: ["Traditional"],
+  },
+  {
+    id: 214,
+    title: "Beef Cutlet",
+    description: "Crisp cutlets filled with seasoned beef and potato.",
+    price: "$2.00",
+    image: cutlet,
+    tags: ["Savory"],
+  },
+  {
+    id: 215,
+    title: "Fish Cutlet",
+    description: "Golden cutlets filled with spiced fish and potato.",
+    price: "$2.00",
     image: cutlet,
     tags: ["Seafood"],
   },
   {
-    id: 209,
-    title: "Kallappam",
-    description:
-      "Soft, spongy rice pancakes with a slightly sweet flavor, perfect for breakfast or snacks.",
-    price: "$10",
-    image: kallappam,
+    id: 216,
+    title: "Veg. Cutlet",
+    description: "Crisp vegetable and potato cutlets with house spices.",
+    price: "$2.00",
+    image: cutlet,
+    tags: ["Vegetarian"],
+  },
+  {
+    id: 217,
+    title: "Beef Samosa",
+    description: "Flaky pastry filled with savory spiced beef.",
+    price: "$2.00",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=900&q=80",
     tags: ["Savory"],
   },
   {
-    id: 210,
-    title: "Unda",
-    description: "Traditional Kerala-styleserved with a spicy masala.",
-    price: "$8",
-    image: unda,
-    tags: ["Protein"],
+    id: 218,
+    title: "Chicken Samosa",
+    description: "Crisp pastry filled with warmly spiced chicken.",
+    price: "$2.00",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=900&q=80",
+    tags: ["Savory"],
+  },
+  {
+    id: 219,
+    title: "Veg. Samosa",
+    description: "Golden pastry filled with a savory vegetable mixture.",
+    price: "$1.50",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=900&q=80",
+    tags: ["Vegetarian"],
+  },
+  {
+    id: 220,
+    title: "Egg Puffs",
+    description: "Flaky puff pastry filled with egg and savory masala.",
+    price: "$2.00",
+    image: ep,
+    tags: ["Savory"],
+  },
+  {
+    id: 221,
+    title: "Beef Puffs",
+    description: "Golden puff pastry filled with seasoned beef.",
+    price: "$2.00",
+    image: cp,
+    tags: ["Savory"],
   },
 ];
 
-const cateringSections = [
+export const cateringSections = [
   {
     id: "catering-welcome-drinks",
     title: "Welcome Drinks",
@@ -661,6 +780,16 @@ export const Menu: React.FC<MenuPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<MenuView>(activeView);
   const [activeCategory, setActiveCategory] = useState(regularSections[0].id);
+  const [expandedSections, setExpandedSections] = useState<
+    Record<string, boolean>
+  >({});
+
+  const toggleSection = (sectionId: string) => {
+    setExpandedSections((current) => ({
+      ...current,
+      [sectionId]: !current[sectionId],
+    }));
+  };
 
   const sectionData = useMemo(() => regularSections, []);
 
@@ -832,53 +961,71 @@ export const Menu: React.FC<MenuPageProps> = ({
                       </div>
 
                       <div className="grid gap-6 xl:grid-cols-2">
-                        {section.items.map((item) => (
-                          <motion.article
-                            key={item.id}
-                            whileHover={{ y: -6 }}
-                            className="group overflow-hidden rounded-[28px] border border-[rgba(200,154,61,0.18)] bg-white shadow-[0_20px_45px_rgba(15,23,42,0.06)] transition-all duration-300"
-                          >
-                            <div className="relative overflow-hidden">
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
-                              <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-5">
-                                <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] uppercase tracking-[0.26em] text-[#6B6B6B]">
-                                  {item.tags?.[0] || "Chef Pick"}
-                                </span>
-                                <span className="rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-palm-dark">
-                                  {item.price}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="p-6">
-                              <h3
-                                className="text-2xl font-semibold text-palm-dark"
-                                style={{
-                                  fontFamily: "Cormorant Garamond, serif",
-                                }}
-                              >
-                                {item.title}
-                              </h3>
-                              <p className="mt-3 text-sm leading-7 text-palm-dark/70">
-                                {item.description}
-                              </p>
-                              <div className="mt-4 flex flex-wrap gap-2">
-                                {item.tags?.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="rounded-full border border-[#E6D5B2] bg-[#FFF8E8] px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[#6B6B6B]"
-                                  >
-                                    {tag}
+                        {section.items
+                          .slice(
+                            0,
+                            expandedSections[section.id] ? undefined : 8,
+                          )
+                          .map((item) => (
+                            <motion.article
+                              key={item.id}
+                              whileHover={{ y: -6 }}
+                              className="group overflow-hidden rounded-[28px] border border-[rgba(200,154,61,0.18)] bg-white shadow-[0_20px_45px_rgba(15,23,42,0.06)] transition-all duration-300"
+                            >
+                              <div className="relative overflow-hidden">
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-5">
+                                  <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] uppercase tracking-[0.26em] text-[#6B6B6B]">
+                                    {item.tags?.[0] || "Chef Pick"}
                                   </span>
-                                ))}
+                                  <span className="rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-palm-dark">
+                                    {item.price || "Please enquire"}
+                                  </span>
+                                </div>
                               </div>
-                            </div>
-                          </motion.article>
-                        ))}
+                              <div className="p-6">
+                                <h3
+                                  className="text-2xl font-semibold text-palm-dark"
+                                  style={{
+                                    fontFamily: "Cormorant Garamond, serif",
+                                  }}
+                                >
+                                  {item.title}
+                                </h3>
+                                <p className="mt-3 text-sm leading-7 text-palm-dark/70">
+                                  {item.description}
+                                </p>
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                  {item.tags?.map((tag) => (
+                                    <span
+                                      key={tag}
+                                      className="rounded-full border border-[#E6D5B2] bg-[#FFF8E8] px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[#6B6B6B]"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            </motion.article>
+                          ))}
                       </div>
+                      {section.items.length > 8 && (
+                        <div className="flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() => toggleSection(section.id)}
+                            className="px-8 py-3.5 bg-palm-orange text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-lg hover:bg-orange-600 hover:-translate-y-[1px] transition-all duration-200"
+                          >
+                            {expandedSections[section.id]
+                              ? "View Less"
+                              : "View More"}
+                          </button>
+                        </div>
+                      )}
                     </section>
                   ))}
                 </div>
@@ -920,36 +1067,51 @@ export const Menu: React.FC<MenuPageProps> = ({
                 </section>
 
                 <div className="grid gap-6 md:grid-cols-2">
-                  {snacksItems.map((item) => (
-                    <motion.article
-                      key={item.id}
-                      whileHover={{ y: -6 }}
-                      className="overflow-hidden rounded-[28px] border border-[rgba(200,154,61,0.18)] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)] transition-transform duration-300"
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="h-80 sm:h-96 lg:h-[28rem] w-full object-cover transition-transform duration-700 hover:scale-105"
-                      />
-                      <div className="p-6">
-                        <div className="flex items-center justify-between gap-4">
-                          <h3
-                            className="text-2xl font-semibold text-palm-dark"
-                            style={{ fontFamily: "Cormorant Garamond, serif" }}
-                          >
-                            {item.title}
-                          </h3>
-                          <span className="text-lg font-semibold text-palm-dark">
-                            {item.price}
-                          </span>
+                  {snacksItems
+                    .slice(0, expandedSections.snacks ? undefined : 8)
+                    .map((item) => (
+                      <motion.article
+                        key={item.id}
+                        whileHover={{ y: -6 }}
+                        className="overflow-hidden rounded-[28px] border border-[rgba(200,154,61,0.18)] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)] transition-transform duration-300"
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="h-80 sm:h-96 lg:h-[28rem] w-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                        <div className="p-6">
+                          <div className="flex items-center justify-between gap-4">
+                            <h3
+                              className="text-2xl font-semibold text-palm-dark"
+                              style={{
+                                fontFamily: "Cormorant Garamond, serif",
+                              }}
+                            >
+                              {item.title}
+                            </h3>
+                            <span className="text-lg font-semibold text-palm-dark">
+                              {item.price}
+                            </span>
+                          </div>
+                          <p className="mt-3 text-sm leading-7 text-palm-dark/70">
+                            {item.description}
+                          </p>
                         </div>
-                        <p className="mt-3 text-sm leading-7 text-palm-dark/70">
-                          {item.description}
-                        </p>
-                      </div>
-                    </motion.article>
-                  ))}
+                      </motion.article>
+                    ))}
                 </div>
+                {snacksItems.length > 8 && (
+                  <div className="flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => toggleSection("snacks")}
+                      className="px-8 py-3.5 bg-palm-orange text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-lg hover:bg-orange-600 hover:-translate-y-[1px] transition-all duration-200"
+                    >
+                      {expandedSections.snacks ? "View Less" : "View More"}
+                    </button>
+                  </div>
+                )}
               </motion.div>
             )}
 
@@ -976,6 +1138,14 @@ export const Menu: React.FC<MenuPageProps> = ({
                     A quiet, refined presentation that feels like a luxury event
                     brochure — image first, then thoughtful menu choices.
                   </p>
+                  <a
+                    href="/Catering_Menu.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex px-8 py-3.5 bg-palm-orange text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-lg hover:bg-orange-600 hover:-translate-y-[1px] transition-all duration-200"
+                  >
+                    View Full Catering PDF
+                  </a>
                 </section>
 
                 <div className="space-y-12">
@@ -1050,6 +1220,17 @@ export const Menu: React.FC<MenuPageProps> = ({
                   </div>
                 </section>
 
+                <div className="flex justify-center">
+                  <a
+                    href="/Catering_Menu.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-8 py-3.5 bg-palm-orange text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-lg hover:bg-orange-600 hover:-translate-y-[1px] transition-all duration-200"
+                  >
+                    View Full Catering PDF
+                  </a>
+                </div>
+
                 <div className="grid gap-8 lg:grid-cols-2">
                   {premiumPackages.map((pkg) => (
                     <motion.div
@@ -1077,23 +1258,11 @@ export const Menu: React.FC<MenuPageProps> = ({
                         <p className="mt-4 text-sm leading-7 text-palm-dark/75">
                           {pkg.description}
                         </p>
-                        <div className="mt-6 space-y-2">
-                          <p className="text-sm uppercase tracking-[0.2em] text-[#6B6B6B] font-semibold">
-                            Popular Dishes Included
-                          </p>
-                          <ul className="list-disc pl-5 text-sm leading-7 text-palm-dark/75">
-                            {pkg.popularDishes.map((dish) => (
-                              <li key={dish}>{dish}</li>
-                            ))}
-                          </ul>
-                        </div>
                         <a
-                          href={CONTACT_LINKS.whatsapp}
-                          target="_blank"
-                          rel="noreferrer"
+                          href={CONTACT_LINKS.phone}
                           className="mt-8 inline-flex items-center justify-center rounded-full bg-palm-green px-6 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#4d823e] transition-colors"
                         >
-                          Enquire Package
+                          Call to Enquire
                         </a>
                       </div>
                     </motion.div>

@@ -20,8 +20,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ setActivePage }) => {
     if (link === "menu") {
       setActivePage("menu");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (link === "whatsapp") {
-      window.open(CONTACT_LINKS.whatsapp, "_blank", "noopener,noreferrer");
+    } else if (link === "phone") {
+      window.location.href = CONTACT_LINKS.phone;
     } else if (link === "signature") {
       const el = document.getElementById("signature-section");
       if (el) {

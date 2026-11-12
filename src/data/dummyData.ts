@@ -1,4 +1,3 @@
-
 export interface HeroSlide {
   id: number;
   image: string;
@@ -76,6 +75,7 @@ export interface ComboMenuSection {
 
 // WhatsApp and Instagram links (Template redirects)
 export const CONTACT_LINKS = {
+  phone: "tel:+15557256677",
   whatsapp:
     "https://wa.me/10000000000?text=Hello%20Palm%20India%2C%20I%20would%20like%20to%20inquire%20about%20your%20catering%20services.",
   instagram: "https://instagram.com/palmindia_catering",
@@ -91,7 +91,7 @@ export const heroSlides: HeroSlide[] = [
     primaryCtaText: "Explore Menu",
     primaryCtaLink: "menu",
     secondaryCtaText: "Book Catering",
-    secondaryCtaLink: "whatsapp",
+    secondaryCtaLink: "phone",
   },
   {
     id: 2,
@@ -103,7 +103,7 @@ export const heroSlides: HeroSlide[] = [
     primaryCtaText: "Catering Showcase",
     primaryCtaLink: "menu", // will point to Menu page catering tabs
     secondaryCtaText: "Inquire Now",
-    secondaryCtaLink: "whatsapp",
+    secondaryCtaLink: "phone",
   },
   {
     id: 3,
@@ -115,7 +115,7 @@ export const heroSlides: HeroSlide[] = [
     primaryCtaText: "View Signature Dishes",
     primaryCtaLink: "signature", // scroll to signature section
     secondaryCtaText: "Contact Us",
-    secondaryCtaLink: "whatsapp",
+    secondaryCtaLink: "phone",
   },
 ];
 
@@ -258,7 +258,8 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 101,
         title: "Chicken Biriyani Tray",
-        description: "Aromatic rice layered with spiced chicken, caramelized onions and herbs.",
+        description:
+          "Aromatic rice layered with spiced chicken, caramelized onions and herbs.",
         price: "$42",
         tags: ["Signature", "Family Size"],
         includes: ["Chicken biryani", "Raita", "Cucumber salad", "Pickles"],
@@ -266,7 +267,8 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 102,
         title: "Kerala Beef Fry Platter",
-        description: "Slow-fried beef with pepper, curry leaf and roasted coconut finish.",
+        description:
+          "Slow-fried beef with pepper, curry leaf and roasted coconut finish.",
         price: "$36",
         tags: ["Spicy", "Chef Favorite"],
         includes: ["Beef fry", "Parotta", "Mint chutney", "Onion relish"],
@@ -276,7 +278,8 @@ export const comboMenuData: ComboMenuSection[] = [
   {
     id: 2,
     title: "Weekend Gathering Combo",
-    description: "A lighter, party-friendly selection with easy sharing dishes.",
+    description:
+      "A lighter, party-friendly selection with easy sharing dishes.",
     badge: "Party Ready",
     featuredImage:
       "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80",
@@ -284,7 +287,8 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 201,
         title: "Snack Board Deluxe",
-        description: "Parippu vada, chicken cutlets and crispy fritters with house chutneys.",
+        description:
+          "Parippu vada, chicken cutlets and crispy fritters with house chutneys.",
         price: "$28",
         tags: ["Snackable", "Crowd Pleaser"],
         includes: ["4 snack varieties", "Mint chutney", "Tamarind dip"],
@@ -292,7 +296,8 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 202,
         title: "Appam & Stew Set",
-        description: "Fluffy appams served with creamy chicken stew and fresh herbs.",
+        description:
+          "Fluffy appams served with creamy chicken stew and fresh herbs.",
         price: "$32",
         tags: ["Comforting", "Traditional"],
         includes: ["Appam", "Chicken stew", "Pickled onions", "Coconut relish"],
@@ -302,7 +307,8 @@ export const comboMenuData: ComboMenuSection[] = [
   {
     id: 3,
     title: "Premium Event Combo",
-    description: "An elevated banquet experience for weddings and executive dining.",
+    description:
+      "An elevated banquet experience for weddings and executive dining.",
     badge: "Luxury",
     featuredImage:
       "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
@@ -310,7 +316,8 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 301,
         title: "Grand Sadya Plate",
-        description: "A traditional banana leaf spread with curries, rice and festive sides.",
+        description:
+          "A traditional banana leaf spread with curries, rice and festive sides.",
         price: "$48",
         tags: ["Festive", "Banana Leaf"],
         includes: ["Sadya staples", "Avial", "Sambar", "Payasam"],
@@ -318,10 +325,16 @@ export const comboMenuData: ComboMenuSection[] = [
       {
         id: 302,
         title: "Luxury Seafood Duo",
-        description: "Karimeen pollichathu and prawn roast with a refined coastal finish.",
+        description:
+          "Karimeen pollichathu and prawn roast with a refined coastal finish.",
         price: "$54",
         tags: ["Seafood", "Premium"],
-        includes: ["Karimeen pollichathu", "Prawn roast", "Rice pilaf", "Coconut chutney"],
+        includes: [
+          "Karimeen pollichathu",
+          "Prawn roast",
+          "Rice pilaf",
+          "Coconut chutney",
+        ],
       },
     ],
   },

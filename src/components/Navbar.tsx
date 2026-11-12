@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaInstagram, FaPhoneAlt } from "react-icons/fa";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import logo from "../assets/logo.png";
 import logoblk from "../assets/logoblk.png";
@@ -152,13 +152,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <FaInstagram className="w-5 h-5" />
             </a>
             <a
-              href={CONTACT_LINKS.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={CONTACT_LINKS.phone}
               className="flex items-center space-x-2 px-5 py-2.5 bg-palm-green text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-md hover:bg-[#4d823e] hover:-translate-y-[1px] active:translate-y-[0px] transition-all duration-200"
             >
-              <FaWhatsapp className="w-4 h-4" />
-              <span>Book Catering</span>
+              <FaPhoneAlt className="w-4 h-4" />
+              <span>Call to Enquire</span>
             </a>
           </div>
 
@@ -263,13 +261,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span>Instagram Feed</span>
                 </a>
                 <a
-                  href={CONTACT_LINKS.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={CONTACT_LINKS.phone}
                   className="flex items-center justify-center space-x-2 w-full py-3 bg-palm-green text-white font-semibold rounded-full shadow-lg hover:bg-[#4d823e] transition-colors"
                 >
-                  <FaWhatsapp className="w-5 h-5" />
-                  <span>WhatsApp Inquiry</span>
+                  <FaPhoneAlt className="w-5 h-5" />
+                  <span>Call to Enquire</span>
                 </a>
               </div>
             </motion.div>

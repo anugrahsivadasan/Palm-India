@@ -1,14 +1,11 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { CONTACT_LINKS } from '../data/dummyData';
+import { motion } from "framer-motion";
+import React from "react";
+import { FaInstagram, FaPhoneAlt } from "react-icons/fa";
+import { CONTACT_LINKS } from "../data/dummyData";
 
 export const FinalCTA: React.FC = () => {
   const sectionBg =
     "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2000&auto=format&fit=crop";
-
-  const cardBg =
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000&auto=format&fit=crop";
 
   return (
     <section
@@ -28,9 +25,7 @@ export const FinalCTA: React.FC = () => {
       <div className="absolute top-1/2 -right-64 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-palm-green/10 blur-3xl pointer-events-none z-0" />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center">
-
         <div className="relative overflow-hidden border border-white/10 p-8 sm:p-16 rounded-3xl shadow-2xl backdrop-blur-md">
-
           {/* Card Background Image */}
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -46,7 +41,6 @@ export const FinalCTA: React.FC = () => {
 
           {/* Content */}
           <div className="relative z-10">
-
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -88,13 +82,11 @@ export const FinalCTA: React.FC = () => {
               className="flex flex-col sm:flex-row justify-center items-center gap-4"
             >
               <a
-                href={CONTACT_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={CONTACT_LINKS.phone}
                 className="w-full sm:w-auto flex items-center justify-center space-x-2 px-8 py-4 bg-palm-green text-white font-semibold uppercase tracking-wider text-sm rounded-full shadow-lg hover:bg-[#4d823e] hover:-translate-y-[1px] transition-all duration-200"
               >
-                <FaWhatsapp className="w-5 h-5" />
-                <span>WhatsApp Inquiry</span>
+                <FaPhoneAlt className="w-5 h-5" />
+                <span>Call to Enquire</span>
               </a>
 
               <a
@@ -107,10 +99,8 @@ export const FinalCTA: React.FC = () => {
                 <span>Follow on Instagram</span>
               </a>
             </motion.div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

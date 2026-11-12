@@ -1,13 +1,15 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaCheckCircle, FaWhatsapp } from 'react-icons/fa';
-import { cateringServices, CONTACT_LINKS } from '../data/dummyData';
+import { motion } from "framer-motion";
+import React from "react";
+import { FaCheckCircle, FaPhoneAlt } from "react-icons/fa";
+import { cateringServices, CONTACT_LINKS } from "../data/dummyData";
 
 interface CateringServicesProps {
-  setActivePage: (page: 'home' | 'menu' | 'combo') => void;
+  setActivePage: (page: "home" | "menu" | "combo") => void;
 }
 
-export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePage }) => {
+export const CateringServices: React.FC<CateringServicesProps> = ({
+  setActivePage,
+}) => {
   const containerVariants = {
     hidden: {},
     visible: {
@@ -23,27 +25,22 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
       opacity: 1,
       y: 0,
       transition: {
-        type: 'spring' as const,
+        type: "spring" as const,
         stiffness: 60,
         damping: 15,
       },
     },
   };
 
-  const handleInquireClick = () => {
-    window.open(CONTACT_LINKS.whatsapp, '_blank', 'noopener,noreferrer');
-  };
-
   const handleViewCateringTabs = () => {
-    setActivePage('menu');
+    setActivePage("menu");
     // We want to scroll to the top of the menu page where tabs are
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-20">
           <motion.p
@@ -66,7 +63,7 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
           </motion.h2>
           <motion.div
             initial={{ width: 0 }}
-            whileInView={{ width: '80px' }}
+            whileInView={{ width: "80px" }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="h-[2px] bg-palm-orange mx-auto my-5"
@@ -78,7 +75,9 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-sm sm:text-base text-palm-dark/70 font-light"
           >
-            We don't believe in a one-size-fits-all approach. Choose from our distinct catering models designed to align perfectly with your event size, style, and budget.
+            We don't believe in a one-size-fits-all approach. Choose from our
+            distinct catering models designed to align perfectly with your event
+            size, style, and budget.
           </motion.p>
         </div>
 
@@ -87,7 +86,7 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, margin: "-60px" }}
           className="grid grid-cols-1 lg:grid-cols-3 gap-8"
         >
           {cateringServices.map((service, index) => (
@@ -129,7 +128,10 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
                 {/* Features Checklist */}
                 <ul className="space-y-3 mb-8 flex-grow">
                   {service.features.map((feature, i) => (
-                    <li key={i} className="flex items-start text-xs sm:text-sm text-palm-dark/80">
+                    <li
+                      key={i}
+                      className="flex items-start text-xs sm:text-sm text-palm-dark/80"
+                    >
                       <FaCheckCircle className="w-4 h-4 text-palm-green mr-2.5 mt-0.5 flex-shrink-0" />
                       <span>{feature}</span>
                     </li>
@@ -138,13 +140,13 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
 
                 {/* Actions */}
                 <div className="pt-6 border-t border-palm-gold/10 flex flex-col sm:flex-row gap-3">
-                  <button
-                    onClick={handleInquireClick}
+                  <a
+                    href={CONTACT_LINKS.phone}
                     className="flex-1 flex items-center justify-center space-x-2 px-5 py-3 bg-palm-green text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-full hover:bg-[#4d823e] transition-colors"
                   >
-                    <FaWhatsapp className="w-4 h-4" />
-                    <span>WhatsApp Inquiry</span>
-                  </button>
+                    <FaPhoneAlt className="w-4 h-4" />
+                    <span>Call to Enquire</span>
+                  </a>
                   <button
                     onClick={handleViewCateringTabs}
                     className="flex-1 px-5 py-3 border border-palm-gold/30 text-palm-dark hover:border-palm-orange hover:bg-palm-orange hover:text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-full transition-all duration-300"
@@ -156,7 +158,6 @@ export const CateringServices: React.FC<CateringServicesProps> = ({ setActivePag
             </motion.div>
           ))}
         </motion.div>
-
       </div>
     </section>
   );

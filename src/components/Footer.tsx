@@ -1,5 +1,5 @@
 import React from "react";
-import { FaFacebookF, FaInstagram, FaWhatsapp, FaYelp } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaPhoneAlt, FaYelp } from "react-icons/fa";
 import logoblk from "../assets/logoblk.png";
 import { CONTACT_LINKS } from "../data/dummyData";
 
@@ -39,13 +39,11 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
             {/* Social Icons */}
             <div className="flex space-x-4">
               <a
-                href={CONTACT_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={CONTACT_LINKS.phone}
                 className="w-9 h-9 flex items-center justify-center bg-palm-cream hover:bg-palm-green hover:text-white rounded-full text-palm-green transition-all duration-300"
-                aria-label="WhatsApp Us"
+                aria-label="Call Palm India"
               >
-                <FaWhatsapp className="w-5 h-5" />
+                <FaPhoneAlt className="w-5 h-5" />
               </a>
               <a
                 href={CONTACT_LINKS.instagram}
@@ -158,7 +156,9 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
                 <span className="font-semibold text-palm-dark block">
                   Catering Support
                 </span>
-                +1 (555) 725-6677
+                <a href={CONTACT_LINKS.phone} className="hover:text-palm-green">
+                  +1 (555) 725-6677
+                </a>
               </li>
               <li>
                 <span className="font-semibold text-palm-dark block">
